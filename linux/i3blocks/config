@@ -19,7 +19,8 @@ interval=5
 color=#a3be8c
 
 [battery]
-command=acpi -b | awk -F'[:, ]+' '{printf "%s: %s %s  ", $2, $4, $5}'
+label= 
+command=bash -c 'now=0 full=0 rate=0 st=Full; for b in /sys/class/power_supply/BAT*; do [ -d "$b" ] || continue; if [ -f "$b/energy_now" ]; then now=$((now+$(cat "$b/energy_now"))); full=$((full+$(cat "$b/energy_full"))); [ -f "$b/power_now" ] && rate=$((rate+$(cat "$b/power_now"))); elif [ -f "$b/charge_now" ]; then now=$((now+$(cat "$b/charge_now"))); full=$((full+$(cat "$b/charge_full"))); [ -f "$b/current_now" ] && rate=$((rate+$(cat "$b/current_now"))); fi; s=$(cat "$b/status" 2>/dev/null); [ "$s" = Charging -o "$s" = Discharging ] && st=$s; done; [ $full -gt 0 ] || exit 0; pct=$(((now*100+full/2)/full)); t=""; if [ $rate -gt 0 ]; then [ "$st" = Discharging ] && m=$((now*60/rate)) && t=$(printf " %d:%02d" $((m/60)) $((m%60))); [ "$st" = Charging ] && m=$(((full-now)*60/rate)) && t=$(printf " %d:%02d" $((m/60)) $((m%60))); fi; case "$st" in Charging) l="CHR ⚡"; c="#50FA7B";; Discharging) l="BAT"; c=""; [ $pct -le 15 ] && c="#FF5555";; *) l="FULL 🔌"; c="#8BE9FD";; esac; printf "%s %d%%%s\n%s %d%%\n" "$l" "$pct" "$t" "$l" "$pct"; [ -n "$c" ] && echo "$c"'
 interval=30
 color=#ebcb8b
 

@@ -197,7 +197,7 @@ bar {
 	position top
 	tray_output primary
 
-   	font pango:DejaVu Sans Mono 10, Symbols Nerd Font 10
+   	font pango:DejaVu Sans Mono 10, Symbols Nerd Font 11
 	# Choose your status command (i3status or i3blocks)
 
 	position top

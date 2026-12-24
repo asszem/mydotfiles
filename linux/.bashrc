@@ -71,4 +71,5 @@ function y() {
 	rm -f -- "$tmp"
 }
 
+export EDITOR=vim
 source /home/andras/.config/broot/launcher/bash/br
