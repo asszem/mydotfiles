@@ -70,3 +70,5 @@ function y() {
 	fi
 	rm -f -- "$tmp"
 }
+
+source /home/andras/.config/broot/launcher/bash/br
